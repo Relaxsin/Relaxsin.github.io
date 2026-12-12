@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1120">
+<title>Relax Bot | بوت واتساب</title>
+<meta name="description" content="Relax Bot: بوت واتساب بيتنصب بكود ربط من غير QR، وبيدير الأوامر والجروبات والملصقات والميديا على رقمك.">
+<meta property="og:title" content="Relax Bot | بوت واتساب">
+<meta property="og:description" content="بوت واتساب بيتنصب بكود ربط من غير QR.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1120'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%2325d366'%3ER%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b1120;
+    --bg2:#101a2e;
+    --card:#131f36;
+    --line:#22314e;
+    --text:#e8eefb;
+    --muted:#9fb0cc;
+    --accent:#25d366;
+    --accent2:#38bdf8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;
+    background:radial-gradient(1100px 600px at 80% -10%,#17304f 0%,transparent 60%),
+               radial-gradient(900px 500px at 10% 0%,#123a2c 0%,transparent 55%),
+               var(--bg);
+    color:var(--text);
+    line-height:1.85;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+  a{color:inherit;text-decoration:none}
+
+  header{padding:26px 0 10px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:44px;height:44px;border-radius:13px;flex:0 0 auto;
+    background:linear-gradient(145deg,#1b8f4d,#25d366);
+    display:grid;place-items:center;font-weight:800;font-size:22px;color:#04220f;
+  }
+  .brand h1{font-size:20px;font-weight:700;letter-spacing:.3px}
+  .brand span{display:block;font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.4}
+  .nav{display:flex;gap:8px;flex-wrap:wrap}
+  .nav a{font-size:14px;color:var(--muted);padding:7px 13px;border-radius:999px;border:1px solid var(--line);transition:.2s}
+  .nav a:hover{color:var(--text);border-color:#33507d;background:#132441}
+
+  .hero{padding:56px 0 18px}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#a7f3c8;
+    background:rgba(37,211,102,.09);border:1px solid rgba(37,211,102,.28);
+    padding:6px 14px;border-radius:999px;margin-bottom:20px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(37,211,102,.16)}
+  .hero h2{font-size:clamp(30px,5.4vw,46px);line-height:1.35;font-weight:800;letter-spacing:-.5px}
+  .hero h2 em{font-style:normal;color:var(--accent)}
+  .hero p{margin-top:16px;font-size:17px;color:var(--muted);max-width:640px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:12px;
+    font-size:15px;font-weight:600;border:1px solid transparent;transition:.2s;
+  }
+  .btn-main{background:var(--accent);color:#062312}
+  .btn-main:hover{background:#2ee06f}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:#121d33}
+  .btn-ghost:hover{border-color:#33507d;background:#16233c}
+
+  section{padding:44px 0}
+  .sec-title{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .sec-title h3{font-size:23px;font-weight:700}
+  .sec-title .bar{width:4px;height:22px;border-radius:4px;background:linear-gradient(var(--accent),var(--accent2))}
+  .sec-sub{color:var(--muted);font-size:15px;margin-bottom:24px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{
+    background:linear-gradient(180deg,var(--card),#101a2c);
+    border:1px solid var(--line);border-radius:16px;padding:20px;transition:.2s;
+  }
+  .card:hover{border-color:#33507d;transform:translateY(-2px)}
+  .card .ico{font-size:22px;margin-bottom:10px;display:block}
+  .card h4{font-size:16.5px;margin-bottom:6px;font-weight:700}
+  .card p{font-size:14px;color:var(--muted);line-height:1.75}
+  .card .tag{display:inline-block;margin-top:10px;font-size:12px;color:#9fd4ff;background:rgba(56,189,248,.09);border:1px solid rgba(56,189,248,.22);padding:2px 9px;border-radius:999px}
+
+  .steps{display:grid;gap:12px}
+  .step{
+    display:flex;gap:16px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  }
+  .num{
+    flex:0 0 auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(37,211,102,.12);color:var(--accent);font-weight:700;font-size:15px;
+    border:1px solid rgba(37,211,102,.25);
+  }
+  .step h4{font-size:16px;margin-bottom:4px}
+  .step p{font-size:14px;color:var(--muted)}
+
+  .note{
+    margin-top:22px;border-radius:14px;padding:16px 18px;font-size:14px;color:#ffd9a8;
+    background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);
+  }
+  .note strong{color:#ffc46b}
+
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .link-card{
+    display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;
+    background:var(--card);border:1px solid var(--line);transition:.2s;
+  }
+  .link-card:hover{border-color:#33507d;background:#16233c}
+  .link-card .ico{font-size:20px}
+  .link-card b{display:block;font-size:15px;font-weight:600}
+  .link-card small{color:var(--muted);font-size:12.5px;direction:ltr;display:block}
+
+  footer{
+    margin-top:30px;padding:26px 0 40px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  @media (max-width:520px){
+    .hero{padding-top:36px}
+    section{padding:34px 0}
+    .brand span{font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="top">
+      <div class="brand">
+        <div class="logo">R</div>
+        <div>
+          <h1>Relax Bot</h1>
+          <span>بوت واتساب</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#about">عن البوت</a>
+        <a href="#types">الأنواع</a>
+        <a href="#install">التنصيب</a>
+        <a href="#links">الروابط</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="pill"><span class="dot"></span> بوت واتساب شخصي</div>
+      <h2>اربط رقمك بكود، <em>من غير QR</em></h2>
+      <p>Relax Bot بوت واتساب بيدير الأوامر والجروبات والملصقات والميديا على رقمك. التنصيب بيتم بكود ربط بيتكتب في واتساب من شاشة الأجهزة المرتبطة.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="https://t.me/RL_XKKBOT" target="_blank" rel="noopener">افتح البوت على تيليجرام</a>
+        <a class="btn btn-ghost" href="#install">طريقة التنصيب</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="sec-title"><span class="bar"></span><h3>عن البوت</h3></div>
+      <p class="sec-sub">مشروع بوت واتساب شخصي، غير تجاري، والاستخدام فيه على مسؤولية صاحب الرقم.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="ico">🔗</span>
+          <h4>ربط بكود</h4>
+          <p>الكود بيظهر لك بعد اختيار نوع البوت وكتابة رقمك، وتدخله في واتساب من الأجهزة المرتبطة. من غير مسح QR.</p>
+        </div>
+        <div class="card">
+          <span class="ico">🧩</span>
+          <h4>أكثر من نوع بوت</h4>
+          <p>بوت متكامل لكل الأوامر، أو بوت مخصص لغرض واحد زي الحماية أو الملصقات أو الميديا.</p>
+        </div>
+        <div class="card">
+          <span class="ico">📱</span>
+          <h4>شغال على رقمك</h4>
+          <p>البوت بيتنصب على رقم واتساب خاص بيك، وكل الأوامر بتتنفذ من الشات نفسه.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="types">
+      <div class="sec-title"><span class="bar"></span><h3>أنواع البوتات</h3></div>
+      <p class="sec-sub">اختار النوع اللي يناسب استخدامك وقت التنصيب.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="ico">⚡</span>
+          <h4>بوت متكامل</h4>
+          <p>كل الأوامر في بوت واحد، وهو الاختيار الافتراضي.</p>
+          <span class="tag">الافتراضي</span>
+        </div>
+        <div class="card">
+          <span class="ico">🛡️</span>
+          <h4>حماية وإدارة جروبات</h4>
+          <p>حماية الجروب، طرد، كتم، وفتح وقفل.</p>
+        </div>
+        <div class="card">
+          <span class="ico">⛔</span>
+          <h4>تبنيد الجروبات</h4>
+          <p>أوامر تبنيد للأرقام والجروبات.</p>
+        </div>
+        <div class="card">
+          <span class="ico">🖼️</span>
+          <h4>ملصقات</h4>
+          <p>ستيكرات، تحويل صور لملصقات، وحزم ملصقات.</p>
+        </div>
+        <div class="card">
+          <span class="ico">📥</span>
+          <h4>ميديا</h4>
+          <p>تحميل، أغاني، صوت، وإيديت.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="sec-title"><span class="bar"></span><h3>طريقة التنصيب</h3></div>
+      <p class="sec-sub">ثلاث خطوات بس.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div><h4>اختار نوع البوت</h4><p>متكامل، أو نوع مخصص للحماية أو الملصقات أو الميديا.</p></div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div><h4>اكتب رقم واتساب</h4><p>بالصيغة الدولية من غير علامة +، مثال: 201012345678. الرقم بيستخدم لربط البوت بحسابك بس.</p></div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div><h4>خد الكود وحطه في واتساب</h4><p>من واتساب: الأجهزة المرتبطة، ربط جهاز برقم الهاتف، وبعدها اكتب الكود اللي ظهر لك.</p></div>
+        </div>
+      </div>
+      <div class="note">
+        <strong>تنبيه:</strong> بوتات واتساب غير الرسمية ممكن تعرّض الرقم للحظر من واتساب. الأفضل تستخدم رقم ثانوي مش رقمك الأساسي.
+      </div>
+    </section>
+
+    <section id="links">
+      <div class="sec-title"><span class="bar"></span><h3>الروابط</h3></div>
+      <p class="sec-sub">البوت والقناة على تيليجرام، وقناة واتساب.</p>
+      <div class="links">
+        <a class="link-card" href="https://t.me/RL_XKKBOT" target="_blank" rel="noopener">
+          <span class="ico">🤖</span>
+          <span><b>بوت تيليجرام</b><small>t.me/RL_XKKBOT</small></span>
+        </a>
+        <a class="link-card" href="https://t.me/RL_KX" target="_blank" rel="noopener">
+          <span class="ico">📣</span>
+          <span><b>قناة تيليجرام</b><small>t.me/RL_KX</small></span>
+        </a>
+        <a class="link-card" href="https://whatsapp.com/channel/0029VbEwMYHBVJl4E7Po7O2p" target="_blank" rel="noopener">
+          <span class="ico">💬</span>
+          <span><b>قناة واتساب</b><small>whatsapp.com/channel</small></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Relax Bot</span>
+    <span>صفحة مشروع بوت · غير تجارية</span>
+  </footer>
+</div>
+</body>
+</html>
